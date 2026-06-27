@@ -1,0 +1,162 @@
+##############################################################################
+#  airgeddon - Fichier de configuration (.airgeddonrc)
+#  Chaque variable peut être activée (true) ou désactivée (false).
+#  Après modification, relancer airgeddon pour appliquer les changements.
+##############################################################################
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_AUTO_UPDATE
+#   Active la vérification automatique des mises à jour au démarrage.
+#   Si true, airgeddon contacte GitHub pour voir s'il y a une nouvelle version.
+#   Sans effet en mode développement (AIRGEDDON_DEVELOPMENT_MODE=true).
+#   Valeur par défaut : true
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_AUTO_UPDATE=true
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_SKIP_INTRO
+#   Passe l'écran d'introduction (logo, vérifications initiales).
+#   Utile pour gagner du temps lors de lancements répétés en test/debug.
+#   Sans effet en mode développement.
+#   Valeur par défaut : false
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_SKIP_INTRO=false
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_BASIC_COLORS
+#   Active les couleurs de base dans le terminal (vert, rouge, jaune...).
+#   Désactiver si votre terminal ne supporte pas les codes ANSI.
+#   Valeur par défaut : true
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_BASIC_COLORS=true
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_EXTENDED_COLORS
+#   Active la colorisation étendue via l'outil 'ccze' (si installé).
+#   Nécessite que AIRGEDDON_BASIC_COLORS=true pour avoir un effet.
+#   Valeur par défaut : true
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_EXTENDED_COLORS=true
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_AUTO_CHANGE_LANGUAGE
+#   Détecte automatiquement la langue du système (locale) et adapte
+#   l'interface d'airgeddon en conséquence.
+#   Si false, utilise la variable 'language' définie dans le script.
+#   Valeur par défaut : true
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_AUTO_CHANGE_LANGUAGE=true
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_SILENT_CHECKS
+#   Effectue les vérifications initiales (dépendances, root, version bash)
+#   en mode silencieux, sans afficher les détails à l'écran.
+#   Sans effet en mode développement.
+#   Valeur par défaut : false
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_SILENT_CHECKS=false
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_PRINT_HINTS
+#   Affiche des conseils d'utilisation en bas des menus.
+#   Très utile pour apprendre les raccourcis et fonctionnalités.
+#   Valeur par défaut : true
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_PRINT_HINTS=true
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_5GHZ_ENABLED
+#   Active le support de la bande 5 GHz.
+#   Sans effet si vos adaptateurs ne supportent pas le 5 GHz.
+#   Vos adaptateurs RTL8812AU (Wlan_Ap, Wlan_Jam) supportent le 5 GHz.
+#   Valeur par défaut : true
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_5GHZ_ENABLED=true
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_6GHZ_ENABLED
+#   Active le support de la bande 6 GHz (Wi-Fi 6E).
+#   Sans effet si vos adaptateurs ne supportent pas le 6 GHz.
+#   RTL8812AU ne supporte PAS le 6 GHz → cette option n'a aucun effet.
+#   Valeur par défaut : true
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_6GHZ_ENABLED=true
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_FORCE_IPTABLES
+#   Force l'utilisation d'iptables au lieu de nftables pour les règles firewall.
+#   Utile sur les systèmes récents (Kali 2022+) où nftables est utilisé par défaut.
+#   Mettre à true si vous avez des problèmes de routage en Evil Twin.
+#   Valeur par défaut : false
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_FORCE_IPTABLES=false
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_FORCE_NETWORK_MANAGER_KILLING
+#   Tue NetworkManager avant les attaques Evil Twin pour éviter les conflits.
+#   Recommandé true sur Kali Linux avec NetworkManager actif.
+#   ATTENTION : coupe temporairement l'accès réseau géré par NetworkManager.
+#   NordVPN (nordlynx) pourrait être déconnecté — relancer manuellement après.
+#   Valeur par défaut : true
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_FORCE_NETWORK_MANAGER_KILLING=true
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_MDK_VERSION
+#   Choisit la version de mdk utilisée pour les attaques DoS (deauth, beacon flood).
+#   Valeurs disponibles : mdk3, mdk4
+#   mdk4 est la version moderne, plus stable et avec plus de fonctionnalités.
+#   Valeur par défaut : mdk4
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_MDK_VERSION=mdk4
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_PLUGINS_ENABLED
+#   Active le système de plugins d'airgeddon (dossier plugins/).
+#   Les plugins permettent d'ajouter des fonctionnalités supplémentaires
+#   comme les attaques WPA3 avancées.
+#   Valeur par défaut : true
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_PLUGINS_ENABLED=true
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_EVIL_TWIN_ESSID_STRIPPING
+#   Nettoie l'ESSID cible avant de créer le faux AP (supprime caractères spéciaux).
+#   Évite les erreurs hostapd dues aux caractères non-ASCII dans les noms Wi-Fi.
+#   Valeur par défaut : true
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_EVIL_TWIN_ESSID_STRIPPING=true
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_EVIL_TWIN_SOUNDS
+#   Active les sons de notification lors des attaques Evil Twin
+#   (ex : quand un client se connecte au faux AP, quand le mot de passe est capturé).
+#   Valeur par défaut : true
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_EVIL_TWIN_SOUNDS=true
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_DEVELOPMENT_MODE
+#   Mode développeur : passe l'intro et toutes les vérifications initiales.
+#   NE PAS ACTIVER en utilisation normale — réservé aux développeurs du script.
+#   Valeur par défaut : false
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_DEVELOPMENT_MODE=false
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_DEBUG_MODE
+#   Active l'affichage des informations de debug (appels de fonctions, variables).
+#   Génère beaucoup de sorties — à utiliser uniquement pour diagnostiquer des bugs.
+#   Valeur par défaut : false
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_DEBUG_MODE=false
+
+# ──────────────────────────────────────────────────────────────────────────
+# AIRGEDDON_WINDOWS_HANDLING
+#   Outil utilisé pour gérer les fenêtres des attaques (capture, deauth, etc.).
+#   Valeurs disponibles :
+#     xterm  → ouvre des terminaux xterm séparés pour chaque processus (défaut)
+#     tmux   → utilise des panneaux tmux (utile sans serveur X / accès SSH)
+#   Valeur par défaut : xterm
+# ──────────────────────────────────────────────────────────────────────────
+AIRGEDDON_WINDOWS_HANDLING=xterm

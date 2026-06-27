@@ -1,0 +1,65 @@
+# ============================================================
+#  .gitignore — Network-Wifi
+#  Exclusions pour le dépôt d'audit WiFi (Airgeddon + Fluxion)
+# ============================================================
+
+# ---- Captures réseau sensibles ----
+# Les fichiers .cap/.pcap contiennent des handshakes WPA2 capturés
+# sur des réseaux AVEC autorisation explicite — ne jamais committer
+*.cap
+*.pcap
+*.hccapx
+*.hc22000
+
+# ---- Dictionnaires et wordlists ----
+# Souvent volumineux (plusieurs Go) — stocker hors dépôt
+*.txt.gz
+wordlists/
+dicts/
+
+# ---- Résultats et logs temporaires ----
+*.log
+*.tmp
+*.bak
+*.old
+/tmp/
+temp/
+results/
+
+# ---- Fichiers système ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Éditeurs et IDE ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- Clés et secrets ----
+# IMPORTANT : ne JAMAIS committer de clés privées, mots de passe,
+# tokens ou toute donnée d'identification
+*.pem
+*.key
+*.crt
+id_rsa
+id_ed25519
+.env
+secrets.txt
+
+# ---- Fluxion : portails captifs compilés / assets générés ----
+fluxion/attacks/*/handshakes/
+fluxion/attacks/*/logs/
+fluxion/tmp/
+fluxion/.tmp/
+
+# ---- Airgeddon : résultats d'attaques ----
+airgeddon/tmp/
+airgeddon/handshakes/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
